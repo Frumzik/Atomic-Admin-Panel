@@ -1,0 +1,56 @@
+.dd {
+    position: relative;
+    display: inline-block;
+}
+.dd__btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px;
+    border-radius: 5px;
+    background: #E8E8E8;
+    border: 0;
+    font-weight: 600;
+    cursor: pointer;
+    color: #25262d;
+    font-family: Roboto;
+    font-size: 19px;
+    font-style: normal;
+    font-weight: 400;
+}
+.dd__arrow {
+    display: flex;
+    align-items: center;
+}
+
+.dd__menu {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    min-width: 103px;
+    padding: 6px;
+    border-radius: 5px;
+    background: #e7e7e7;
+    z-index: 10;
+}
+.dd__item {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    padding: 8px 10px;
+    border-radius: 6px;
+    background: transparent;
+    cursor: pointer;
+    border: 0;
+    color: #25262d;
+    font-family: Roboto;
+    font-size: 19px;
+    font-style: normal;
+    font-weight: 400;
+}
+.dd__item:hover {
+    background: #e6e6e6;
+}
+.shit-icon{
+    all:unset;
+}

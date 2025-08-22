@@ -1,0 +1,215 @@
+.create-case-form {
+    background: #f6f6f6;
+    border: none;
+    display: flex;
+    flex-direction: column;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 33px 36px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-group label {
+    color: #383838;
+    font-family: Roboto;
+    font-size: 27px;
+    font-style: normal;
+    font-weight: 400;
+}
+.delete-line .top-bar {
+    border-bottom: none;
+}
+.form-group input,
+.form-group textarea {
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    padding: 10px 20px;
+    outline: none;
+    background: #f6f6f6;
+    transition: border-color 0.2s;
+
+    color: #000;
+
+    font-family: Roboto;
+    font-size: 21.044px;
+    font-style: normal;
+    font-weight: 400;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: #25262d;
+}
+
+.form-results {
+    margin-top: 33px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    color: #383838;
+    font-family: Roboto;
+    font-size: 27px;
+    font-style: normal;
+    font-weight: 400;
+}
+
+.result-row {
+    display: flex;
+    gap: 37px;
+    color: #adadad;
+    font-family: Roboto;
+    font-size: 21.044px;
+    font-style: normal;
+    font-weight: 400;
+}
+
+.result-row input {
+    flex: 1;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    padding: 10px 20px;
+    outline: none;
+    background: #f6f6f6;
+    transition: border-color 0.2s;
+    color: #adadad;
+    font-family: Roboto;
+    font-size: 21.044px;
+    font-style: normal;
+    font-weight: 400;
+}
+
+.form-editor {
+    margin-top: 33px;
+    display: flex;
+    flex-direction: column;
+    gap: 23px;
+    color: #383838;
+    font-family: Roboto;
+    font-size: 27px;
+    font-style: normal;
+    font-weight: 400;
+}
+
+.form-editor textarea {
+    min-height: 200px;
+    resize: vertical;
+}
+
+/* Мокапы */
+.form-mockups {
+    margin-top: 40px;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+}
+
+.mockup-list {
+    display: flex;
+    gap: 27px;
+    margin-top: 40px;
+}
+
+.mockup-item {
+    border-radius: 4px;
+    width: 233px;
+    height: 190px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #aaa;
+    font-size: 20px;
+    cursor: pointer;
+    transition:
+        border-color 0.2s,
+        color 0.2s;
+}
+
+.mockup-item:hover {
+    border-color: #25262d;
+    color: #25262d;
+}
+.form-mockups label {
+    color: #383838;
+    font-family: Roboto;
+    font-size: 27px;
+    font-style: normal;
+    font-weight: 400;
+}
+.form-mockups small {
+    color: #c3c3c3;
+    font-family: Roboto;
+    font-size: 24px;
+    font-style: normal;
+    font-weight: 400;
+}
+
+.form-actions {
+    height: 85px;
+    margin-top: 80px;
+}
+
+.btn-primary {
+    width: 100%;
+    background: #000;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 18px 0;
+    cursor: pointer;
+    transition: background 0.2s;
+
+    color: #fff;
+    font-family: Roboto;
+    font-size: 24px;
+    font-style: normal;
+    font-weight: 600;
+}
+
+.btn-primary:hover {
+    background: #333;
+}
+.form-grid > :last-child {
+    align-self: start;
+    justify-self: start;
+    width: 100%;
+}
+
+.mockup-item {
+    position: relative;
+    overflow: hidden;
+}
+.mockup-actions {
+    position: absolute;
+    inset: auto 6px 6px auto;
+    display: flex;
+    gap: 6px;
+    z-index: 2;
+}
+.mockup-action {
+    appearance: none;
+    border: 0;
+    border-radius: 6px;
+    padding: 6px 8px;
+    font:
+        500 12px/1.2 system-ui,
+        -apple-system,
+        Segoe UI,
+        Roboto,
+        Arial;
+    cursor: pointer;
+    background: rgba(255, 255, 255, 0.9);
+}
+.mockup-action--delete {
+    background: #ffe5e5;
+}
+.mockup-action:hover {
+    filter: brightness(0.95);
+}

@@ -1,0 +1,133 @@
+.modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(11, 28, 64, 0.53);
+    display: grid;
+    place-items: center;
+    z-index: 911;
+}
+.modal-card {
+    width: 630px;
+    height: 190px;
+    border-radius: 20px;
+    background: #fff;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+    position: relative;
+}
+.modal-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 20px;
+}
+.modal-head h3 {
+    margin: 0;
+    color: #212121;
+    font-family: Roboto;
+    font-size: 28.745px;
+    font-style: normal;
+    font-weight: 700;
+}
+.modal-close {
+    all: unset;
+    cursor: pointer;
+    font-size: 22px;
+    line-height: 1;
+    position: absolute;
+    right: -18px;
+    top: -20px;
+    width: 37px;
+    height: 37px;
+    text-align: center;
+    border-radius: 50%;
+    background: rgba(34, 39, 46, 0.55);
+    backdrop-filter: blur(8px) saturate(120%);
+    -webkit-backdrop-filter: blur(8px) saturate(120%);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+.modal-body {
+    padding: 16px 20px 20px;
+}
+
+.form-grid-modal {
+    display: grid;
+    grid-template-columns: 66px 1fr auto;
+    gap: 23px;
+    align-items: center;
+}
+.form-grid-modal > :last-child {
+    align-self: end;
+    justify-self: end;
+}
+
+.icon-upload {
+    width: 66px;
+    height: 66px;
+    border: 1.096px solid #d9d9d9;
+    border-radius: 8px;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    background: #fafafa;
+}
+.icon-upload img {
+    max-width: 32px;
+    max-height: 32px;
+}
+.text-input {
+    height: 65.735px;
+    padding: 0 12px;
+    border-radius: 9.86px;
+    border: 1.096px solid #d9d9d9;
+    outline: none;
+    color: #9ca6b4;
+    font-family: Roboto;
+    font-size: 18.479px;
+    font-style: normal;
+    font-weight: 400;
+    background: #fff;
+}
+.text-input:focus {
+    border-color: #105efe;
+    box-shadow: 0 0 0 3px rgba(16, 94, 254, 0.15);
+}
+.buttons {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.confirm-row {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    padding: 8px 0;
+}
+
+.btn {
+    all: unset;
+    display: inline-block;
+    color: #fff;
+    font-family: Roboto;
+    font-size: 18.479px;
+    font-style: normal;
+    font-weight: 400;
+    padding: 17.088px 34.176px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+.btn--primary {
+    border-radius: 6.88px;
+    background: #105EFE;
+    color: #fff;
+}
+.btn--ghost {
+    border-radius: 8.544px;
+    background: #BFBFBF;
+    color: #FFF;
+}
+
+
+.modal-card:has(.confirm-row) {
+    width: min(312px, 92vw);
+}

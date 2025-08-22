@@ -1,0 +1,32 @@
+.pagination {
+    display: flex;
+    gap: 21px; /* расстояние между числами */
+    color: #000;
+    font-family: Roboto;
+    font-size: 22.263px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 1;
+}
+
+.pagination__item {
+    all: unset; /* убрать дефолтные стили кнопки */
+    cursor: pointer;
+
+}
+
+.pagination__item:hover {
+    text-decoration: underline;
+}
+
+.pagination__item.is-active {
+    font-weight: 700; /* активная — чуть жирнее */
+    text-decoration: none; /* без подчеркивания (как на скрине) */
+}
+
+.pagination__dots {
+    color: #000;
+    letter-spacing: 2px;
+    cursor: default;
+    user-select: none;
+}

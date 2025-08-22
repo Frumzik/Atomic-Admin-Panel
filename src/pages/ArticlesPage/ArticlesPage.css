@@ -1,0 +1,102 @@
+.create-article-form {
+    background: #fff;
+    border: none;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+.article-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px 36px;
+}
+
+.article-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.article-group label {
+    font-size: 14px;
+    font-weight: 500;
+    color: #000;
+}
+
+.article-group input,
+.article-group textarea {
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 10px 14px;
+    outline: none;
+    background: #fff;
+    font-size: 14px;
+    color: #333;
+    transition: border-color 0.2s;
+}
+
+.article-group input:focus,
+.article-group textarea:focus {
+    border-color: #000;
+}
+
+.article-blocks {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.article-block {
+    border-top: 1px dashed #ddd;
+    padding-top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.block-inputs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.block-editor {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.block-media {
+    width: 160px;
+    height: 120px;
+    border: 1px dashed #aaa;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #999;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.article-actions {
+    margin-top: 40px;
+}
+
+.btn-submit {
+    width: 100%;
+    background: #000;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 18px 0;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-submit:hover {
+    background: #333;
+}

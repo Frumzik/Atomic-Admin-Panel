@@ -1,0 +1,103 @@
+.cases-toolbar {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    padding: 12px;
+    background: #fff;
+    border: 1px solid #e8e8e8;
+    border-radius: 6px;
+    margin-bottom: 12px;
+}
+.cases-toolbar .input {
+    width: 365px;
+    height: 56.193px;
+    border: 1px solid #e1e1e1;
+    border-radius: 6px;
+    padding: 0 12px;
+    outline: none;
+    color: #25262d;
+    font-family: Roboto;
+    font-size: 19.668px;
+    font-style: normal;
+    font-weight: 400;
+}
+.cases-toolbar .createCaseBtn {
+    all: unset;
+    cursor: pointer;
+    margin-left: auto;
+    height: 56.193px;
+    border-radius: 6px;
+    padding: 0 12px;
+    outline: none;
+    background-color: #e8e8e8;
+    color: var(--The-Darkest-Night, #25262d);
+    font-family: Roboto;
+    font-size: 19.668px;
+    font-style: normal;
+    font-weight: 400;
+    display: flex;
+    align-items: center;
+}
+
+.select-control {
+    position: relative;
+    width: 230px;
+    height: 57px;
+}
+.select-control__display {
+    width: 100%;
+    height: 100%;
+    pointer-events: none; /* клики идут в нативный select сверху */
+}
+
+.actions-inline {
+    display: flex;
+    justify-content: space-around;
+}
+.icon-btn-case {
+    all: unset;
+}
+
+/* кнопка селекта в тулбаре */
+.select-filter__btn {
+    min-width: 220px;
+    /* justify-content: space-between; */
+    height: 57px;
+}
+/* меню селекта */
+.select-filter__menu {
+    max-height: 280px;
+    overflow: auto;
+    padding: 6px;
+    border-radius: 8px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+    backdrop-filter: saturate(1.2);
+    background-color: #e8e8e8;
+
+    color: var(--The-Darkest-Night, #25262d);
+    font-family: Roboto;
+    font-size: 14.668px;
+    font-style: normal;
+    font-weight: 400;
+}
+
+.dd__item {
+    width: 100%;
+    text-align: left;
+    padding: 8px 10px;
+    border-radius: 6px;
+}
+
+.dd__item:hover {
+    background: #f2f3f5;
+}
+.dd__item.is-active {
+    background: #ffffff;
+    font-weight: 600;
+}
+
+/* обязательно у портального меню: поверх всего */
+.dd__menu--portal {
+    position: fixed;
+    z-index: 10000;
+}

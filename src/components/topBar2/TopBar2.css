@@ -1,0 +1,75 @@
+.top-bar {
+    background: #F6F6F6;
+    border-bottom: 1px solid #e6e6e6;
+    height: 92px;
+}
+
+.top-bar-inner {
+    margin: 0 auto;
+    padding: 12px 22px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.top-bar-left {
+    display: flex;
+    align-items: flex-end;
+    gap: 24px;
+    min-width: 0;
+}
+
+.top-bar-title {
+    color: #212121;
+    font-family: "Roboto", sans-serif;
+    font-size: 40px;
+    font-weight: 700;
+    line-height: 1.1;
+    margin: 0;
+    white-space: nowrap;
+}
+
+.top-bar-tabs {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 700px;
+    padding-bottom: 10px;
+}
+
+.top-bar-tab {
+    position: relative;
+    color: #25262d;
+    font-family: Roboto;
+    font-size: 19.668px;
+    font-weight: 400;
+    padding: 6px 0;
+    border-bottom: 3px solid transparent;
+    text-decoration: none;
+}
+
+.top-bar-tab.active {
+    border-bottom-color: #105efe;
+    color: #212121;
+    font-family: Roboto;
+    font-size: 39.335px;
+    font-style: normal;
+    font-weight: 700;
+}
+
+.btn {
+    all: unset;
+    display: inline-block;
+    font-family: Roboto, sans-serif;
+    font-size: 21.072px;
+    margin-top: 12px;
+    border-radius: 5.619px;
+    padding: 11.239px 22.477px;
+    cursor: pointer;
+}
+
+.btn--primary {
+    background: #105efe;
+    color: #fff;
+}

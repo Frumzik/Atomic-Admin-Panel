@@ -1,0 +1,142 @@
+/* === Обёртка для таблицы (скролл при узком экране) === */
+.table-wrap{
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* === База таблицы === */
+.req-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: auto;            /* ширина колонок считается по содержимому */
+}
+
+/* === Колонки (используются с <colgroup>) === */
+/* узкие колонки — ровно по контенту */
+.req-table .col--fit     { width: 1%;}
+/* эластичный зазор перед последней колонкой */
+.req-table .col--grow    { width: auto; }
+
+.req-table .col--goga    { width: 500px; }
+/* последняя колонка (кнопки/действия) фиксированной ширины */
+.req-table .col--actions { width: 190px; }
+
+/* === Строки === */
+.req-row {
+  height: 60px;
+  border-bottom: 1.405px solid #e8e8e8;
+  cursor: pointer;
+}
+.req-table tbody tr { height: 75px; }
+.req-table thead tr { height: 60px; text-align: left; }
+
+/* === Типографика === */
+.req-table th {
+  font-family: Roboto;
+  font-size: 16.858px;
+  font-weight: 500;
+}
+.req-table td {
+  color: #25262d;
+  font-family: Roboto;
+  font-size: 19.668px;
+  font-weight: 400;
+}
+
+/* === Бордеры и паддинги === */
+.req-table th,
+.req-table td {
+  border-bottom: 1.405px solid #e8e8e8;
+  /* если нужен общий внутренний отступ у всех ячеек — раскомментируй:
+  padding: 17px 35px;
+  */
+}
+
+/* первый столбец — как у тебя было */
+.req-table th:nth-child(1),
+.req-table td:nth-child(1) {
+  padding: 17px 0 17px 35px;
+}
+.req-table th:nth-child(6),
+.req-table td:nth-child(6) {
+  padding: 0px 22px 0px 0px;
+}
+
+/* не переносим короткие колонки (1,2,4,5 и последнюю 7) */
+.req-table th:nth-child(1), .req-table td:nth-child(1),
+.req-table th:nth-child(2), .req-table td:nth-child(2),
+.req-table th:nth-child(4), .req-table td:nth-child(4),
+.req-table th:nth-child(5), .req-table td:nth-child(5),
+.req-table th:nth-child(7), .req-table td:nth-child(7) {
+  white-space: nowrap;
+}
+
+/* "Почта": при нехватке места обрезаем многоточием */
+.req-table th:nth-child(3),
+.req-table td:nth-child(3) {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.req-table th:last-child,
+.req-table td:last-child {
+  text-align: left;
+}
+
+.req-table th:not(:last-child),
+.req-table td:not(:last-child) {
+  padding-right: 50px;
+}
+
+
+
+.th-sort{
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  color: #25262D;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  line-height: 1.2;
+}
+
+.table-wrap{
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: visible;
+  position: relative;
+}
+
+
+.req-table{ overflow: visible; }
+
+.req-table td.col--status,
+.req-table th.col--status {
+  text-align: left;
+}
+
+.req-table td.col--delete,
+.req-table th.col--delete {
+  text-align: center;
+  padding-right: 30px;
+}
+
+.req-table td.col--status {
+  white-space: nowrap;
+  
+}
+.req-table th.col--status {
+  white-space: nowrap;
+}
+
+.req-table .col--status {
+  margin-left: auto;   /* прижмёт статус и всё после него вправо */
+}

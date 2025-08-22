@@ -1,0 +1,133 @@
+.layout-service {
+    min-height: 100vh;
+    display: flex;
+}
+
+.layout__main-service {
+    display: flex;
+    flex-direction: column;
+    /* min-height: 100vh; */
+    background-color: #f6f6f6;
+    flex: 1;
+}
+
+.layout__content-service {
+    flex: 1 1 auto;
+    min-height: 0;
+    /* display: flex;
+    flex-direction: column; */
+    padding: 16px 24px 0px;
+}
+
+.container-service {
+    border-radius: 10px;
+    background: #fff;
+    border: 1.405px solid #e8e8e8;
+    border: 5px solid red;
+
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+}
+.card-service {
+    border-radius: 5.622px;
+    border: 1.406px solid #e8e8e8;
+    background: #f6f6f6;
+    margin: 28px;
+    flex: 1 1 600px;
+    min-height: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+    padding: 35px;
+}
+
+.container-icons {
+    margin: 23px 0 0 30px;
+    display: flex;
+    gap: 23px;
+}
+
+.layout__main-service {
+    background: #f6f6f6;
+    flex: 1;
+}
+.layout__content-service {
+    padding: 16px 24px 0;
+}
+.container-service {
+    border-radius: 10px;
+    background: #fff;
+    border: 1px solid #e8e8e8;
+}
+.container-icons {
+    margin: 23px 0 0 30px;
+    display: flex;
+    gap: 23px;
+}
+
+.icon-btn {
+    all: unset;
+    background: #f5f5f5;
+    border-radius: 6px;
+    width: 64px;
+    height: 60px;
+    place-items: center;
+    cursor: pointer;
+    text-align: center;
+}
+
+.icon-btn.active {
+    outline: 2px solid #105efe40;
+}
+
+.tiles-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: flex-start;
+}
+
+.custom-scroll {
+    overflow: auto; /* уже есть у тебя */
+    scrollbar-gutter: stable; /* чтобы не прыгала вёрстка при появлении скролла */
+}
+.custom-scroll {
+    scrollbar-width: thin; /* тонкий */
+    scrollbar-color: #b7b7b7 #f1f1f1; /* thumb | track */
+}
+
+/* WebKit-браузеры (Chrome, Edge, Safari) */
+.custom-scroll::-webkit-scrollbar {
+    width: 8px; /* толщина вертикального скролла */
+    height: 8px; /* толщина горизонтального (если он есть) */
+}
+.custom-scroll::-webkit-scrollbar-button {
+    display: none;
+    width: 0;
+    height: 0;
+}
+.custom-scroll::-webkit-scrollbar-track {
+    background: #f1f1f1; /* светлый трек */
+    border-radius: 8px;
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.06); /* лёгкая граница трека */
+}
+
+.custom-scroll::-webkit-scrollbar-thumb {
+    background: #b7b7b7; /* сам ползунок */
+    border-radius: 8px;
+    border: 2px solid #f1f1f1; /* даёт «зазор» вокруг, как на скрине */
+    background-clip: padding-box;
+}
+
+.custom-scroll::-webkit-scrollbar-thumb:hover {
+    background: #a7a7a7;
+}
+.custom-scroll::-webkit-scrollbar-thumb:active {
+    background: #969696;
+}
+.custom-scroll::-webkit-scrollbar-corner {
+    background: transparent;
+}
+.custom-scroll::-webkit-scrollbar-button:single-button {
+    display: none;
+}

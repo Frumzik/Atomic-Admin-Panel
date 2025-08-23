@@ -11,8 +11,8 @@ export default function CreateCases() {
   const location = useLocation();
   const navigate = useNavigate();
   const { id } = useParams();
-  const state = location.state || {};
-  const seed = state.item || {};
+  const state = useMemo(() => location.state || {}, [location.state]);
+  const seed = useMemo(() => state.item || {}, [state]);
   const isEdit = !!id;
 
   const [title, setTitle] = useState(seed.title || '');
@@ -23,6 +23,7 @@ export default function CreateCases() {
   const [services, setServices] = useState('');
   const [tech, setTech] = useState('');
   const [articleRef, setArticleRef] = useState('');
+  const [categoryRef, setCategoryRef] = useState('');
   const [results, setResults] = useState([{ name: '', value: '' }]);
 
   useEffect(() => {
@@ -96,7 +97,10 @@ export default function CreateCases() {
                 <div className="form-group">
                   <label>Привязать статью</label>
                   <input type="text" placeholder="Укажите заголовок статьи" value={articleRef} onChange={(e) => setArticleRef(e.target.value)} />
+                <label>Смежные категории</label>
+                  <input type="text" placeholder="Укажите заголовок статьи" value={categoryRef} onChange={(e) => setCategoryRef(e.target.value)} />
                 </div>
+                
               </div>
 
               <div className="form-results">

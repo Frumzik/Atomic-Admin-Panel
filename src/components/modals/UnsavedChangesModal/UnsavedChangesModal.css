@@ -1,0 +1,87 @@
+.ucm-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(11, 28, 64, 0.53);
+    display: grid;
+    place-items: center;
+}
+.ucm-dialog {
+    width: min(350px, 92vw);
+    background: #fff;
+    border-radius: 16px;
+    position: relative;
+    padding: 30px 30px 16px;
+}
+
+.ucm-close {
+    position: absolute;
+    right: -10px;
+    top: -10px;
+    width: 32px;
+    height: 32px;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(34, 39, 46, 0.65);
+    color: #fff;
+    cursor: pointer;
+    font-size: 18px;
+    line-height: 1;
+}
+
+.ucm-title {
+    margin: 0 0 6px;
+    color: #212121;
+    font-family: Roboto;
+    font-size: 28.745px;
+    font-style: normal;
+    font-weight: 700;
+}
+.ucm-subtitle {
+    margin: 20px 0 50px 0;
+    color: #212121;
+    font-family: Roboto;
+    font-size: 25px;
+    font-style: normal;
+    font-weight: 400;
+}
+
+.ucm-actions {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.ucm-btn {
+    all: unset;
+    box-sizing: border-box;
+    cursor: pointer;
+    border-radius: 10px;
+    padding: 19.597px 56px;
+    color: #fff;
+
+    font-family: Roboto;
+    font-size: 26.317px;
+    font-style: normal;
+    font-weight: 400;
+    text-align: center;
+    user-select: none;
+}
+
+.ucm-btn--primary {
+    background: #105efe;
+    color: #fff;
+}
+.ucm-btn--primary:focus-visible {
+    outline: 3px solid rgba(16, 94, 254, 0.3);
+    outline-offset: 2px;
+}
+
+.ucm-btn--ghost {
+    background: #bfbfbf;
+    color: #111827;
+}
+.ucm-btn--ghost:focus-visible {
+    outline: 3px solid rgba(17, 24, 39, 0.15);
+    outline-offset: 2px;
+}

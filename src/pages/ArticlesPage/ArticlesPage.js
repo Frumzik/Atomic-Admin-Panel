@@ -107,10 +107,6 @@ export default function ArticlesPage() {
     setItems(prev => prev.map(i => (i.id === id ? { ...i, featured: !!value } : i)));
   }, []);
 
-  const handleCreate = useCallback(() => {
-    navigate('/articles/new');
-  }, [navigate]);
-
   const rowProps = useMemo(() => ({
     onDelete: handleDelete,
     onEdit: handleEdit,
@@ -121,7 +117,18 @@ export default function ArticlesPage() {
     <div className="layout">
       <LeftSideBar />
       <div className="layout__main">
-        <TopBar title="Статьи" />
+        <TopBar title="Статьи" 
+          extraRightContent={
+                <>
+                <button
+                    className="btn btn--primary"
+                    onClick={() => navigate("/auth")}
+                >
+                    Выйти
+                </button>
+                </>
+            }
+        />
         <div className="layout__content">
           <div className="container">
             <div className="cases-toolbar">
@@ -142,7 +149,7 @@ export default function ArticlesPage() {
                 />
               </div>
               <div className="createCaseBtn">
-                <Link className="createCaseBtn" to="/articles/new" onClick={handleCreate}>
+                <Link className="createCaseBtn" to="/articles/new">
                   Создать статью
                 </Link>
               </div>

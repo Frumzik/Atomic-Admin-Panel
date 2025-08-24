@@ -1,11 +1,13 @@
 import './CreateCases.css';
 import { useState, useMemo, useEffect } from 'react';
 import { useLocation, useParams, useNavigate } from 'react-router-dom';
+import { useUnsavedChangesGuard } from "../../hooks/useUnsavedChangesGuard";
 import LeftSideBar from '../../components/leftSideBar/LeftSideBar';
 import TopBar from '../../components/topBar2/TopBar2';
 import TextEditor from '../../components/TextEditor/Editor';
 import KrestIcon from '../../assets/icons/krest.svg';
 import MockupsUploader from '../../components/AddMockapps/AddMockapps';
+import UnsavedChangesModal from '../../components/modals/UnsavedChangesModal/UnsavedChangesModal';
 
 export default function CreateCases() {
   const location = useLocation();
@@ -14,7 +16,6 @@ export default function CreateCases() {
   const state = useMemo(() => location.state || {}, [location.state]);
   const seed = useMemo(() => state.item || {}, [state]);
   const isEdit = !!id;
-
   const [title, setTitle] = useState(seed.title || '');
   const [summary, setSummary] = useState('');
   const [projectLink, setProjectLink] = useState('');
@@ -25,6 +26,19 @@ export default function CreateCases() {
   const [articleRef, setArticleRef] = useState('');
   const [categoryRef, setCategoryRef] = useState('');
   const [results, setResults] = useState([{ name: '', value: '' }]);
+  const isDirty =
+    !!title.trim() ||
+    !!summary.trim() ||
+    !!projectLink.trim() ||
+    !!year.trim() ||
+    !!categories.trim() ||
+    !!services.trim() ||
+    !!tech.trim() ||
+    !!articleRef.trim() ||
+    !!categoryRef.trim() ||
+    results.some((r) => r.name.trim() || r.value.trim());
+
+    const { handleNavigate, modal, showModal } = useUnsavedChangesGuard(isDirty);
 
   useEffect(() => {
     if (seed?.id && !id) navigate(`/cases/${seed.id}/edit`, { replace: true });
@@ -59,15 +73,32 @@ export default function CreateCases() {
     next[index][field] = value;
     setResults(next);
   };
-
-  const topTitle = useMemo(() => (isEdit ? 'Редактирование кейса' : 'Создание кейса'), [isEdit]);
   const submitLabel = useMemo(() => (isEdit ? 'Сохранить' : 'Опубликовать'), [isEdit]);
 
   return (
     <div className="layout">
       <LeftSideBar />
       <div className="layout__main delete-line">
-        <TopBar title={topTitle} />
+      <TopBar
+          title={isEdit ? "Редактирование кейса" : "Создание кейса"}
+          extraRightContent={
+            <>
+              <button
+                className="btn btn--ghost"
+                style={{ marginRight: 20 }}
+                onClick={() => handleNavigate(-1)}
+              >
+                Назад
+              </button>
+              <button
+                className="btn btn--primary"
+                onClick={() => handleNavigate("/auth")}
+              >
+                Выйти
+              </button>
+            </>
+          }
+        />
         <div className="layout__content">
           <div className="container">
             <div className="card create-case-form">
@@ -142,6 +173,12 @@ export default function CreateCases() {
           </div>
         </div>
       </div>
+      {showModal && (
+        <UnsavedChangesModal
+          onConfirm={modal.onConfirm}
+          onCancel={modal.onCancel}
+        />
+      )}
     </div>
   );
 }

@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { useLocation } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 
 import './servicePage.css';
 import LeftSideBar from '../../components/leftSideBar/LeftSideBar';
@@ -21,10 +21,10 @@ const pathToKey = (pathname) => {
   return 'service';
 };
 const Service = () => {
-   const { pathname } = useLocation();
-  const key = pathToKey(pathname);
-
-  const { items, loading, add, patch, remove } = useCollection(key);
+    const { pathname } = useLocation();
+    const navigate = useNavigate();
+    const key = pathToKey(pathname);
+    const { items, loading, add, patch, remove } = useCollection(key);
 
 
     const [mode, setMode] = useState('idle');
@@ -54,6 +54,16 @@ const Service = () => {
                 { label: 'Категория', to: '/category' },
                 { label: 'Технология', to: '/technology' },
             ]}
+            extraRightContent={
+                <>
+                <button
+                    className="btn btn--primary"
+                    onClick={() => navigate("/auth")}
+                >
+                    Выйти
+                </button>
+                </>
+            }
             />
 
             <div className="layout__content-service">
@@ -84,8 +94,8 @@ const Service = () => {
             </div>
         </div>
 
-        {mode === 'add'    && <AddEditModal mode="add"  onSave={createItem} onClose={closeModal} />}
-        {mode === 'edit'   && current && <AddEditModal mode="edit" initial={current} onSave={updateItem} onClose={closeModal} />}
+        {mode === 'add'    && <AddEditModal mode="add"  onSave={createItem} onClose={closeModal} withIcon/>}
+        {mode === 'edit'   && current && <AddEditModal mode="edit" initial={current} onSave={updateItem} onClose={closeModal} withIcon/>}
         {mode === 'delete' && current && <ConfirmModal onOk={removeItem} onClose={closeModal} />}
     </div>
     );

@@ -1,15 +1,18 @@
-import { useState, useMemo, useEffect } from 'react';
+import { useState, useMemo, useEffect, useRef } from 'react';
 import { useLocation, useParams, useNavigate } from 'react-router-dom';
+import { useUnsavedChangesGuard } from "../../hooks/useUnsavedChangesGuard";
 import './CreateArticles.css';
 import LeftSideBar from '../../components/leftSideBar/LeftSideBar';
 import TopBar from '../../components/topBar2/TopBar2';
 import TextEditor from '../../components/TextEditor/Editor';
 import MockupsUploader from '../../components/AddMockapps/AddMockapps';
+import UnsavedChangesModal from '../../components/modals/UnsavedChangesModal/UnsavedChangesModal';
 
 export default function CreateArticles() {
   const location = useLocation();
   const navigate = useNavigate();
   const { id } = useParams();
+
   const state = location.state || {};
   const seed = state.item || {};
   const isEdit = !!id;
@@ -24,6 +27,14 @@ export default function CreateArticles() {
     if (seed?.id && !id) navigate(`/articles/${seed.id}/edit`, { replace: true });
   }, [seed, id, navigate]);
 
+  const initialRef = useRef({
+    title: seed.title || '',
+    summary: '',
+    date: '',
+    category: seed.category || '',
+    blocks: [],
+  });
+
   useEffect(() => {
     if (!isEdit) return;
     let alive = true;
@@ -33,26 +44,64 @@ export default function CreateArticles() {
         if (!res.ok) return;
         const data = await res.json();
         if (!alive) return;
+
         setTitle(data.title || '');
         setSummary(data.summary || '');
         setDate(data.date || '');
         setCategory(data.category || '');
         setBlocks(Array.isArray(data.blocks) ? data.blocks : []);
+
+        initialRef.current = {
+          title: data.title || '',
+          summary: data.summary || '',
+          date: data.date || '',
+          category: data.category || '',
+          blocks: Array.isArray(data.blocks) ? data.blocks : [],
+        };
       } catch {}
     })();
     return () => { alive = false };
   }, [isEdit, id]);
 
-  const addBlock = () => setBlocks((b) => [...b, { id: Date.now() }]);
+  const isDirty =
+    title.trim() !== initialRef.current.title.trim() ||
+    summary.trim() !== initialRef.current.summary.trim() ||
+    date.trim() !== initialRef.current.date.trim() ||
+    category.trim() !== initialRef.current.category.trim() ||
+    JSON.stringify(blocks) !== JSON.stringify(initialRef.current.blocks);
 
-  const topTitle = useMemo(() => (isEdit ? 'Редактирование статьи' : 'Создание статьи'), [isEdit]);
+  const { handleNavigate, modal, showModal } =
+    useUnsavedChangesGuard(isDirty, { backFallback: '/articles' });
+
+  const addBlock = () => setBlocks((b) => [...b, { id: Date.now() }]);
   const submitLabel = useMemo(() => (isEdit ? 'Сохранить' : 'Опубликовать'), [isEdit]);
 
   return (
     <div className="layout">
       <LeftSideBar />
       <div className="layout__main delete-line">
-        <TopBar title={topTitle} />
+        <TopBar
+          title={isEdit ? "Редактирование статьи" : "Создание статьи"}
+          extraRightContent={
+            <>
+              <button
+                className="btn btn--ghost"
+                type="button"
+                style={{ marginRight: 20 }}
+                onClick={() => handleNavigate(-1)}
+              >
+                Назад
+              </button>
+              <button
+                className="btn btn--primary"
+                type="button"
+                onClick={() => handleNavigate("/auth")}
+              >
+                Выйти
+              </button>
+            </>
+          }
+        />
         <div className="layout__content">
           <div className="container">
             <div className="article-title">
@@ -91,18 +140,25 @@ export default function CreateArticles() {
                     <MockupsUploader title="Выберите медиа" />
                   </div>
                 ))}
-                <button className="create__blocks" onClick={addBlock}>
+                <button className="create__blocks" type="button" onClick={addBlock}>
                   Создать блок
                 </button>
               </div>
 
               <div className="article-actions">
-                <button className="btn-submit">{submitLabel}</button>
+                <button className="btn-submit" type="button">{submitLabel}</button>
               </div>
             </div>
           </div>
         </div>
       </div>
+
+      {showModal && (
+        <UnsavedChangesModal
+          onConfirm={modal.onConfirm}
+          onCancel={modal.onCancel}
+        />
+      )}
     </div>
   );
 }

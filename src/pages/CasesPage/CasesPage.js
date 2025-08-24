@@ -107,9 +107,6 @@ export default function CasesPage() {
     setItems(prev => prev.map(i => (i.id === id ? { ...i, featured: !!value } : i)));
   }, []);
 
-  const handleCreate = useCallback(() => {
-    navigate('/cases/new');
-  }, [navigate]);
 
   const rowProps = useMemo(() => ({
     onDelete: handleDelete,
@@ -121,7 +118,18 @@ export default function CasesPage() {
     <div className="layout">
       <LeftSideBar />
       <div className="layout__main">
-        <TopBar title="Кейсы" />
+        <TopBar title="Кейсы" 
+          extraRightContent={
+                <>
+                <button
+                    className="btn btn--primary"
+                    onClick={() => navigate("/auth")}
+                >
+                    Выйти
+                </button>
+                </>
+            }
+        />
         <div className="layout__content">
           <div className="container">
             <div className="cases-toolbar">
@@ -141,7 +149,7 @@ export default function CasesPage() {
                   options={categoryOptions}
                 />
               </div>
-              <Link className="createCaseBtn" to="/cases/new" onClick={handleCreate}>
+              <Link className="createCaseBtn" to="/cases/new" >
                 Создать кейс
               </Link>
             </div>

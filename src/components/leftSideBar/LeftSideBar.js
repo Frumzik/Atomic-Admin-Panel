@@ -56,7 +56,7 @@
                     className={({ isActive }) => `sidebar__link ${isActive ? 'active' : ''}`}
                     >
                     <img src={EmployeesIcon} alt="Категории журнал" />
-                    <span>Категории журнал</span>
+                    <span>Категории журнала</span>
                 </NavLink>
             </li>
             <li>

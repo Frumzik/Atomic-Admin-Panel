@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { useLocation } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 
 import './CategoriesJournalPage.css';
 import LeftSideBar from '../../components/leftSideBar/LeftSideBar';
@@ -16,15 +16,14 @@ import ConfirmModal from '../../components/modals/ConfirmModal/ConfirmModal';
 import useCollection from '../../hooks/useCollection';
 
 const pathToKey = (pathname) => {
-  if (pathname.includes('/category')) return 'category';
-  if (pathname.includes('/technology')) return 'technology';
-  return 'service';
+    const key = 'categoriesJournal';
+    return key;
 };
 const CategoriesJournal = () => {
-   const { pathname } = useLocation();
-  const key = pathToKey(pathname);
-
-  const { items, loading, add, patch, remove } = useCollection(key);
+    const { pathname } = useLocation();
+    const navigate = useNavigate();
+    const key = pathToKey(pathname);
+    const { items, loading, add, patch, remove } = useCollection(key);
 
 
     const [mode, setMode] = useState('idle');
@@ -49,7 +48,17 @@ const CategoriesJournal = () => {
 
         <div className="layout__main-service">
             <TopBar
-            title="Категории журнал"
+            title="Категории журнала"
+            extraRightContent={
+            <>
+              <button
+                className="btn btn--primary"
+                onClick={() => navigate("/auth")}
+              >
+                Выйти
+              </button>
+            </>
+          }
             />  
 
             <div className="layout__content-service">
@@ -80,8 +89,8 @@ const CategoriesJournal = () => {
             </div>
         </div>
 
-        {mode === 'add'    && <AddEditModal mode="add"  onSave={createItem} onClose={closeModal} />}
-        {mode === 'edit'   && current && <AddEditModal mode="edit" initial={current} onSave={updateItem} onClose={closeModal} />}
+        {mode === 'add'    && <AddEditModal mode="add" onSave={createItem} onClose={closeModal} withIcon={false} />}
+        {mode === 'edit'   && current && <AddEditModal mode="edit" initial={current} onSave={updateItem} onClose={closeModal} withIcon={false} />}
         {mode === 'delete' && current && <ConfirmModal onOk={removeItem} onClose={closeModal} />}
     </div>
     );

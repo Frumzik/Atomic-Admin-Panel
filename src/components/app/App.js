@@ -8,7 +8,7 @@ import CasesPage from '../../pages/CasesPage/CasesPage';
 import ArticlesPage from '../../pages/ArticlesPage/ArticlesPage';
 import CreateCase from '../../pages/CreateCases/CreateCases';
 import CreateArticles from '../../pages/CreateArticles/CreateArticles';
-import AuthPAge from '../../pages/AuthPage/Auth';
+import AuthPage from '../../pages/AuthPage/Auth';
 
 const App = () => {
   return (
@@ -28,7 +28,7 @@ const App = () => {
         <Route path="/cases/:id/edit" element={<CreateCase />} />
         <Route path="/articles/new" element={<CreateArticles />} />
         <Route path="/articles/:id/edit" element={<CreateArticles />} />
-        <Route path="/auth" element={<AuthPAge />} />
+        <Route path="/auth" element={<AuthPage />} />
       </Routes>
     </div>
   );

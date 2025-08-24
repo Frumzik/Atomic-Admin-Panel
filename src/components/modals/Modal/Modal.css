@@ -52,10 +52,14 @@
 
 .form-grid-modal {
     display: grid;
-    grid-template-columns: 66px 1fr auto;
+    grid-template-columns: 1fr auto;
     gap: 23px;
     align-items: center;
 }
+.form-grid-modal.with-icon{
+    grid-template-columns: 66px 1fr auto;
+}
+
 .form-grid-modal > :last-child {
     align-self: end;
     justify-self: end;

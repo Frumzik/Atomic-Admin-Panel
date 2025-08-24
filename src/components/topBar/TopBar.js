@@ -1,8 +1,8 @@
-import { NavLink } from 'react-router-dom';
+import { NavLink  } from 'react-router-dom';
 import React, { Fragment } from 'react';
 import './TopBar.css';
 
-const TopBar = ({ title, tabs = [] }) => {
+const TopBar = ({ title, tabs = [], extraRightContent}) => {
   return (
     <header className="topbar">
       <div className="topbar__inner">
@@ -25,7 +25,7 @@ const TopBar = ({ title, tabs = [] }) => {
           )}
         </div>
         <div className="topbar__right">
-          <button className="btn btn--primary">Выйти</button>
+          {extraRightContent}
         </div>
       </div>
     </header>

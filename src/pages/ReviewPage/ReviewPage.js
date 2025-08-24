@@ -1,6 +1,6 @@
 import './ReviewPage.css';
 import { useMemo, useState, useEffect } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { useSearchParams, useNavigate } from 'react-router-dom';
 import LeftSideBar from '../../components/leftSideBar/LeftSideBar';
 import TopBar from '../../components/topBar2/TopBar2';
 import RequestsTable from '../../components/requestTable/RequestTable';
@@ -34,8 +34,8 @@ const INITIAL = [
 ];
 
 const ReviewPage = () => {
-    const [items, setItems] = useState(INITIAL);
-
+  const [items, setItems] = useState(INITIAL);
+  const navigate = useNavigate();
   const [params, setParams] = useSearchParams();
   const tab = params.get('tab') || 'moderation';
   useEffect(() => {
@@ -63,7 +63,6 @@ const ReviewPage = () => {
         setItems(prev =>
           prev.map(r => (r.id === id ? { ...r, status: nextKey } : r))
         );
-          setParams({ tab: nextKey }, { replace: true });
       };
   return (
     <div className="layout">
@@ -76,6 +75,16 @@ const ReviewPage = () => {
               { key: 'live',       label: 'На сайте',     to: '/reviews?tab=live' },
               { key: 'archive',    label: 'Архив',        to: '/reviews?tab=archive' },
             ]}
+            extraRightContent={
+                <>
+                <button
+                    className="btn btn--primary"
+                    onClick={() => navigate("/auth")}
+                >
+                    Выйти
+                </button>
+                </>
+            }
             />
         <div className="layout__content">
           <div className="container">

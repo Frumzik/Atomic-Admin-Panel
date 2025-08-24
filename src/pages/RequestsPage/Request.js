@@ -1,6 +1,6 @@
 import './Request.css';
 import { useMemo, useState } from 'react';
-import { useLocation } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import LeftSideBar from '../../components/leftSideBar/LeftSideBar';
 import TopBar from '../../components/topBar/TopBar';
 import RequestsTable from '../../components/requestTable/RequestTable';
@@ -99,6 +99,7 @@ const MOCK = [
 ];
 
 const Request = () => {
+  const navigate = useNavigate();
   const [page, setPage] = useState(1);
   const [sort, setSort] = useState({ key: 'datetime', dir: 'desc' });
 
@@ -140,6 +141,16 @@ const Request = () => {
             { label: 'просто заявки', to: '/requests' },
             { label: 'с брифом', to: '/brief' },
           ]}
+          extraRightContent={
+            <>
+              <button
+                className="btn btn--primary"
+                onClick={() => navigate("/auth")}
+              >
+                Выйти
+              </button>
+            </>
+          }
         />
         <div className="layout__content">
           <div className="container">

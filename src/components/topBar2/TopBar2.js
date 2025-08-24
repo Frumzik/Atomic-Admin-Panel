@@ -1,4 +1,4 @@
-import { Link, useSearchParams, useLocation } from 'react-router-dom';
+import { Link, useSearchParams, useLocation, useNavigate  } from 'react-router-dom';
 import React from 'react';
 import './TopBar2.css';
 
@@ -13,8 +13,9 @@ import './TopBar2.css';
     }
   };
 
-const TopBar = ({ title, tabs = [], activeKey }) => {
+const TopBar = ({ title, tabs = [], activeKey, extraRightContent }) => {
   const [params] = useSearchParams();
+  const navigate = useNavigate();
   const { pathname } = useLocation();
   const current = activeKey ?? params.get('tab') ?? pathname;
   
@@ -43,7 +44,7 @@ const TopBar = ({ title, tabs = [], activeKey }) => {
           )}
         </div>
         <div className="top-bar-right">
-          <button className="btn btn--primary">Выйти</button>
+          {extraRightContent}
         </div>
       </div>
     </header>

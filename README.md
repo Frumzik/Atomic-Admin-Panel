@@ -1,84 +1,86 @@
 # Admin Panel (CMS) for Website
 
-Административная панель для управления контентом сайта: заявки, отзывы, статьи, услуги, категории и фильтрация данных.
+🇬🇧 English | [🇷🇺 Русский](README.ru.md)
 
-Проект представляет собой внутреннюю CMS-систему для модерации и управления данными сайта.
+Administrative panel for managing website content: requests, reviews, articles, services, categories, and data filtering.
+
+The project is an internal CMS system for moderation and website data management.
 
 ---
 
-## 🚀 Запуск проекта
+## 🚀 Running the Project
 
-### 1. Установка зависимостей
+### 1. Install dependencies
 
 ```bash
 npm install
 ```
 
-### 2. Запуск проекта
+### 2. Start the project
 
 ```bash
 npm run start
 ```
 
-После запуска проект будет доступен по адресу:
+After запуск, the project will be available at:
 
 - http://localhost:3000
 
 ---
 
-## 📌 Функционал
+## 📌 Features
 
-### 🗂 Заявки
-- Просмотр входящих заявок
-- Переключение режимов: **просто заявки / с брифом**
-- Сортировка по дате
-- Изменение статуса заявки
-- Просмотр подробной информации
-- Пагинация
+### 🗂 Requests
+- View incoming requests
+- Toggle modes: **simple requests / with brief**
+- Sort by date
+- Change request status
+- View detailed information
+- Pagination
 
-### 📝 Отзывы (модерация)
-- Просмотр отзывов пользователей
-- Отображение оценки
-- Управление статусами:
-  - На модерации
-  - На сайте
-  - Архив
-- Удаление отзывов
-- Пагинация
+### 📝 Reviews (Moderation)
+- View user reviews
+- Rating display
+- Status management:
+  - Pending moderation
+  - Published on website
+  - Archived
+- Delete reviews
+- Pagination
 
-### 📚 Статьи
-- Поиск по названию
-- Фильтрация по категории
-- Создание статьи
-- Редактирование статьи
-- Удаление статьи
-- Управление отображением **на главной странице**
-- Пагинация
+### 📚 Articles
+- Search by title
+- Filter by category
+- Create articles
+- Edit articles
+- Delete articles
+- Manage visibility on the **homepage**
+- Pagination
 
-### 🏷 Категории журнала
-- Добавление / редактирование / удаление категорий
+### 🏷 Journal Categories
+- Add / edit / delete categories
 
-### 🛠 Услуги
-- Добавление / редактирование / удаление услуг
-- Привязка к категории
-- Привязка к технологии
+### 🛠 Services
+- Add / edit / delete services
+- Assign to category
+- Assign to technology
 
-### 🔍 Фильтры
-- Фильтрация данных по параметрам
-- Сохранение состояния интерфейса (если реализовано)
-
----
-
-## 🎨 UI / UX особенности
-- Боковая навигация
-- Табличные представления данных
-- Dropdown-элементы и статусы
-- Пагинация
-- Состояния элементов (hover / active / disabled)
+### 🔍 Filters
+- Data filtering by parameters
+- Interface state persistence (if implemented)
 
 ---
 
-## 🛠 Технологии
+## 🎨 UI / UX Features
+- Sidebar navigation
+- Tabular data representation
+- Dropdown elements and statuses
+- Pagination
+- UI states (hover / active / disabled)
+
+---
+
+## 🛠 Technologies
 - JavaScript
 - React
 - HTML
